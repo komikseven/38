@@ -235,19 +235,9 @@ export function ComikDetail(props: Props) {
 
 // ── MangaTypeBadge — deteksi dari series.mangaType (slug category) atau tags ──
 function MangaTypeBadge({ mangaType, genres }: { mangaType?: string; genres: Genre[] }) {
-  const typeFromCategory = mangaType
-    ? MANGA_TYPES.find((t) => mangaType.toLowerCase().includes(t.slug))
-    : undefined
-
-  const typeFromTags = !typeFromCategory
-    ? MANGA_TYPES.find((t) =>
-        genres.some((g) =>
-          g.slug.includes(t.slug) || g.name.toLowerCase().includes(t.slug)
-        )
-      )
-    : undefined
-
-  const type = typeFromCategory ?? typeFromTags ?? MANGA_TYPES[0]
+  const type =
+    MANGA_TYPES.find((t) => genres.some((g) => g.slug === t.slug)) ??
+    MANGA_TYPES[0]
   const countryCode = type.slug === "manga" ? "jp" : type.slug === "manhwa" ? "kr" : "cn"
 
   return (
