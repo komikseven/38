@@ -2,12 +2,10 @@
 
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { MANGA_TYPES, type Genre } from "@/lib/api"
+import { MANGA_TYPES, type Genre, getGenres } from "@/lib/api"
 import Link from "next/link"
 import useSWR from "swr"
-import { fetcher } from "@/lib/api"
 
-// Warna untuk genre badge — cycling
 const BADGE_COLORS = [
   "bg-violet-100 text-violet-700 hover:bg-violet-200",
   "bg-blue-100 text-blue-700 hover:bg-blue-200",
@@ -24,7 +22,7 @@ function color(i: number) {
 }
 
 export default function GenrePage() {
-  const { data: genres, isLoading } = useSWR<Genre[]>("/api/genres", fetcher, {
+  const { data: genres, isLoading } = useSWR<Genre[]>("genres", getGenres, {
     revalidateOnFocus: false,
   })
 
@@ -51,7 +49,6 @@ export default function GenrePage() {
                   href={`/genre/${type.slug}`}
                   className="group flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:border-primary/40 hover:shadow-md"
                 >
-                  {/* Bendera — gambar dari flagcdn agar muncul di semua OS */}
                   <img
                     src={`https://flagcdn.com/w80/${countryCode}.png`}
                     alt={type.label}
